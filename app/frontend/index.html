@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeMed Concierge - Smart Personal Health Companion</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        html, body {
+            height: 100vh !important;
+            width: 100vw !important;
+            max-height: 100vh !important;
+            overflow: hidden !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon-glowing">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <h1>SafeMed</h1>
+                    <p class="subtitle">Secure Personal Health Concierge</p>
+                </div>
+            </div>
+            <div class="header-badges">
+                <div class="security-badge">
+                    <i class="fa-solid fa-lock text-emerald"></i>
+                    <span>PII Shield Active</span>
+                </div>
+                <div class="adk-badge">
+                    <span>ADK 2.0 Multi-Agent</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <main class="app-main">
+            <!-- Sidebar: Meds List & Form -->
+            <section class="sidebar-panel glass-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-pills icon-teal"></i> Active Medications</h2>
+                    <p>Track your daily dosages and check for conflicts</p>
+                </div>
+
+                <div class="meds-list-container" id="medsList">
+                    <!-- Meds will load here -->
+                    <div class="empty-state">
+                        <i class="fa-solid fa-prescription-bottle-medical"></i>
+                        <p>No medications logged yet. Add your first med below.</p>
+                    </div>
+                </div>
+
+                <div class="add-med-form">
+                    <h3>Add New Medication</h3>
+                    <form id="addMedForm">
+                        <div class="form-group">
+                            <label for="medName">Medication Name</label>
+                            <input type="text" id="medName" placeholder="e.g. Aspirin, Lisinopril" required autocomplete="off">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="medDosage">Dosage</label>
+                                <input type="text" id="medDosage" placeholder="e.g. 81mg, 1 tablet" required autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label for="medFrequency">Frequency</label>
+                                <input type="text" id="medFrequency" placeholder="e.g. Daily, 2x day" required autocomplete="off">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fa-solid fa-plus"></i> Add to List
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Main Panel: Assistant Chat -->
+            <section class="chat-panel glass-panel">
+                <div class="panel-header chat-header">
+                    <div>
+                        <h2><i class="fa-solid fa-user-doctor icon-teal"></i> SafeMed AI Assistant</h2>
+                        <p>Ask about side effects, schedules, or check drug interactions</p>
+                    </div>
+                    <div class="shield-toggle-indicator">
+                        <span class="pulse-dot"></span>
+                        <span class="shield-text">Secure PII Masking Enabled</span>
+                    </div>
+                </div>
+
+                <!-- Chat Box -->
+                <div class="chat-messages-container" id="chatContainer">
+                    <div class="message system-message">
+                        <div class="message-avatar"><i class="fa-solid fa-robot"></i></div>
+                        <div class="message-content">
+                            <p>Hello! I am your <strong>SafeMed Concierge</strong>. I can help you manage your medications, schedule daily reminders, and query the <strong>OpenFDA / ChEMBL databases</strong> for drug-drug interactions.</p>
+                            <p><em>Security Note: All inputs are automatically filtered locally to redact any personal identifiers before processing.</em></p>
+                            <div class="suggested-queries">
+                                <button class="btn-suggest" onclick="sendSuggestion('Is it safe to take Aspirin with Warfarin?')">Check Aspirin & Warfarin</button>
+                                <button class="btn-suggest" onclick="sendSuggestion('Schedule Lisinopril 10mg once daily in the morning')">Schedule a Medication</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input area -->
+                <div class="chat-input-area">
+                    <form id="chatForm">
+                        <input type="text" id="userInput" placeholder="Ask something securely..." autocomplete="off" required>
+                        <button type="submit" class="btn-send">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
+

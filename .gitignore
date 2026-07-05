@@ -1,0 +1,22 @@
+# Python Virtual Environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pytest & Linter Caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# VS Code Settings
+.vscode/
+
+# Local data & environment variables
+medications.json
+.env
+*.local
